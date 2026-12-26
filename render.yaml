@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: vaultify
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm --workspace server run start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_CLIENT
+        value: "true"
+      - key: ENFORCE_HTTPS
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SERVER_PEPPER
+        generateValue: true
+      - key: TOTP_ENCRYPTION_KEY
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vaultify-db
+          property: connectionString
+
+databases:
+  - name: vaultify-db
+    plan: free
+    databaseName: vaultify
+    user: vaultify

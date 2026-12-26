@@ -1,0 +1,26 @@
+{
+  "name": "vaultify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-knowledge web-based password manager using Web Crypto API (PBKDF2, HKDF, AES-256-GCM), Node.js/Express, React, Redux Toolkit, TOTP 2FA, and k-Anonymity breach checks.",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,green \"npm --workspace server run dev\" \"npm --workspace client run dev\"",
+    "dev:server": "npm --workspace server run dev",
+    "dev:client": "npm --workspace client run dev",
+    "build": "npm --workspace client run build && npm --workspace server run build",
+    "test": "npm --workspace client run test && npm --workspace server run test",
+    "test:crypto": "npm --workspace client run test",
+    "test:server": "npm --workspace server run test",
+    "typecheck": "npm --workspace client run typecheck && npm --workspace server run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
