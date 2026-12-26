@@ -3,7 +3,7 @@ services:
     name: vaultify
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm --workspace server run start
     healthCheckPath: /health
     envVars:
