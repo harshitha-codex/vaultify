@@ -1,5 +1,8 @@
 # Vaultify — Zero-Knowledge Web-Based Password Manager
 
+**Live Application:** [https://vaultify-abyd.onrender.com](https://vaultify-abyd.onrender.com)  
+**GitHub Repository:** [https://github.com/harshitha-codex/vaultify](https://github.com/harshitha-codex/vaultify)
+
 Vaultify is a zero-knowledge password manager built strictly following the project specification across all four engineering phases. All key derivation, encryption, decryption, and SHA-1 breach hashing run **exclusively in the browser** via the native Web Crypto API. The backend acts strictly as a "dumb" storage locker for opaque AES-256-GCM encrypted JSON blobs.
 
 ---
